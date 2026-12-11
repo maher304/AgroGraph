@@ -1,0 +1,151 @@
+@prefix agro: <https://agrograph.org/ontology#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:   <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <https://schema.org/> .
+
+<https://agrograph.org/ontology> a owl:Ontology ;
+    dc:title "AgroGraph Ontology"@en ;
+    dc:description "A lightweight ontology for integrating heterogeneous agricultural and scientific datasets into a Knowledge Graph."@en ;
+    dc:created "2026-12-11"^^xsd:date ;
+    owl:versionInfo "0.1.0" .
+
+# --- Classes ---
+agro:ScientificEntity a owl:Class ;
+    rdfs:label "Scientific Entity"@en ;
+    rdfs:comment "A generic scientific entity represented in AgroGraph."@en .
+
+agro:PlantSpecies a owl:Class ;
+    rdfs:subClassOf agro:ScientificEntity ;
+    rdfs:label "Plant Species"@en .
+
+agro:AnimalSpecies a owl:Class ;
+    rdfs:subClassOf agro:ScientificEntity ;
+    rdfs:label "Animal Species"@en .
+
+agro:Germplasm a owl:Class ;
+    rdfs:subClassOf agro:ScientificEntity ;
+    rdfs:label "Germplasm"@en .
+
+agro:Variety a owl:Class ;
+    rdfs:subClassOf agro:ScientificEntity ;
+    rdfs:label "Variety"@en .
+
+agro:Accession a owl:Class ;
+    rdfs:subClassOf agro:ScientificEntity ;
+    rdfs:label "Accession"@en .
+
+agro:Organization a owl:Class ;
+    rdfs:label "Organization"@en ;
+    rdfs:comment "An organization maintaining or providing scientific resources."@en .
+
+agro:ResearchExperiment a owl:Class ;
+    rdfs:label "Research Experiment"@en .
+
+agro:GeographicLocation a owl:Class ;
+    rdfs:label "Geographic Location"@en .
+
+agro:Dataset a owl:Class ;
+    rdfs:label "Dataset"@en ;
+    rdfs:comment "A source dataset imported into AgroGraph."@en .
+
+agro:ScientificObservation a owl:Class ;
+    rdfs:label "Scientific Observation"@en .
+
+agro:MatchingAssertion a owl:Class ;
+    rdfs:label "Matching Assertion"@en ;
+    rdfs:comment "A recorded assertion about possible or reviewed matching between entities."@en .
+
+# --- Object Properties ---
+agro:belongsToSpecies a owl:ObjectProperty ;
+    rdfs:label "belongs to species"@en ;
+    rdfs:domain agro:ScientificEntity ;
+    rdfs:range agro:PlantSpecies .
+
+agro:hasVariety a owl:ObjectProperty ;
+    rdfs:label "has variety"@en ;
+    rdfs:domain agro:Germplasm ;
+    rdfs:range agro:Variety .
+
+agro:collectedIn a owl:ObjectProperty ;
+    rdfs:label "collected in"@en ;
+    rdfs:domain agro:ScientificEntity ;
+    rdfs:range agro:GeographicLocation .
+
+agro:maintainedBy a owl:ObjectProperty ;
+    rdfs:label "maintained by"@en ;
+    rdfs:domain agro:Germplasm ;
+    rdfs:range agro:Organization .
+
+agro:usedInExperiment a owl:ObjectProperty ;
+    rdfs:label "used in experiment"@en ;
+    rdfs:domain agro:ScientificEntity ;
+    rdfs:range agro:ResearchExperiment .
+
+agro:hasObservation a owl:ObjectProperty ;
+    rdfs:label "has observation"@en ;
+    rdfs:domain agro:ScientificEntity ;
+    rdfs:range agro:ScientificObservation .
+
+agro:originatesFromDataset a owl:ObjectProperty ;
+    rdfs:label "originates from dataset"@en ;
+    rdfs:domain agro:ScientificEntity ;
+    rdfs:range agro:Dataset .
+
+agro:relatedTo a owl:ObjectProperty ;
+    rdfs:label "related to"@en ;
+    rdfs:domain agro:ScientificEntity ;
+    rdfs:range agro:ScientificEntity .
+
+agro:possiblySameAs a owl:ObjectProperty ;
+    rdfs:label "possibly same as"@en ;
+    rdfs:comment "Non-definitive similarity/identity candidate; requires human review."@en ;
+    rdfs:domain agro:ScientificEntity ;
+    rdfs:range agro:ScientificEntity .
+
+# --- Datatype Properties ---
+agro:hasScientificName a owl:DatatypeProperty ;
+    rdfs:label "has scientific name"@en ;
+    rdfs:domain agro:ScientificEntity ;
+    rdfs:range xsd:string .
+
+agro:hasCommonName a owl:DatatypeProperty ;
+    rdfs:label "has common name"@en ;
+    rdfs:domain agro:ScientificEntity ;
+    rdfs:range xsd:string .
+
+agro:hasIdentifier a owl:DatatypeProperty ;
+    rdfs:label "has identifier"@en ;
+    rdfs:domain agro:ScientificEntity ;
+    rdfs:range xsd:string .
+
+agro:hasCountry a owl:DatatypeProperty ;
+    rdfs:label "has country"@en ;
+    rdfs:domain agro:GeographicLocation ;
+    rdfs:range xsd:string .
+
+agro:hasCollectionDate a owl:DatatypeProperty ;
+    rdfs:label "has collection date"@en ;
+    rdfs:domain agro:ScientificEntity ;
+    rdfs:range xsd:date .
+
+agro:hasDescription a owl:DatatypeProperty ;
+    rdfs:label "has description"@en ;
+    rdfs:domain agro:ScientificEntity ;
+    rdfs:range xsd:string .
+
+agro:hasSourceDatasetName a owl:DatatypeProperty ;
+    rdfs:label "has source dataset name"@en ;
+    rdfs:domain agro:ScientificEntity ;
+    rdfs:range xsd:string .
+
+agro:hasConfidenceScore a owl:DatatypeProperty ;
+    rdfs:label "has confidence score"@en ;
+    rdfs:domain agro:MatchingAssertion ;
+    rdfs:range xsd:decimal .
+
+# Reuse notes (documented): dc:*, skos:*, prov:*, schema: are used in application modeling where helpful.

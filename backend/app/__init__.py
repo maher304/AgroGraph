@@ -1,0 +1,3 @@
+"""
+AgroGraph backend package.
+"""

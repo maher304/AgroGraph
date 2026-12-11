@@ -1,0 +1,9 @@
+@prefix agro: <https://agrograph.org/ontology#> .
+@prefix agrores: <https://agrograph.org/resource/> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+agrores:species/triticum-aestivum a agro:PlantSpecies ;
+    agro:hasScientificName "Triticum aestivum" ;
+    agro:hasCommonName "Bread wheat" ;
+    dc:description "Example species entry (synthetic/example data)." .
